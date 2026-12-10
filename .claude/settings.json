@@ -108,7 +108,8 @@
             "type": "command",
             "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/guarda.sh\" institucional nenhum",
             "shell": "bash",
-            "timeout": 30
+            "timeout": 60,
+            "onFailure": "block"
           }
         ]
       }

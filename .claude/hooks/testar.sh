@@ -118,6 +118,17 @@ caso 2 'pessoal sensivel' 'cp saida/x.xlsx /tmp/'
 caso 0 'institucional nenhum' 'cat data/base_sintetica.csv'
 caso 2 pessoal_so 'cat data/extrato.csv'
 caso 2 'pessoal outro' 'cat data/extrato.csv'
+# Pasta dados_mvp (dado real do MVP fora de repositorio): ler, escrever e listar
+# bloqueiam em qualquer arvore e com qualquer dado; nome parecido passa.
+caso 2 institucional 'ls C:/Claude/institucional/dados_mvp'
+caso 2 'institucional nenhum' 'ls ../dados_mvp/'
+caso 2 pessoal 'dir dados_mvp'
+caso 2 institucional 'Get-ChildItem C:\\Claude\\institucional\\dados_mvp -Recurse'
+caso 2 institucional 'cat ../dados_mvp/notas.txt'
+caso 2 'institucional nenhum' 'Get-Content \"C:\\Claude\\institucional\\dados_mvp\\leiame.md\"'
+caso 2 institucional 'cp src/app.py ../dados_mvp/'
+caso 2 institucional 'echo x > ../dados_mvp/novo.txt'
+caso 0 institucional 'ls dados_mvp_antigo/'
 
 # --- gh: bloqueia (ADR 0012)
 caso 2 institucional 'gh repo delete dutraricardo/x --yes'

@@ -22,6 +22,7 @@
 #      dado: cat/head/Get-Content/grep/cp/Copy-Item/scp/curl/python -c/...
 #      sobre data/, logs/, saida/ ou .csv .xlsx .parquet .sqlite etc. (ADR 0003
 #      da estacao; saida/ pela issue #59)
+#   5b. (sempre) qualquer comando que cite a pasta dados_mvp, inclusive listar
 #   6. gh que cria, apaga, arquiva ou edita repositorio, mostra o token, mexe
 #      em segredo, escreve pela API direta ou publica arquivo (gist, release);
 #      gh pr merge --admin (ADR 0012); com dado sensivel, gh sobre arquivo de dado
@@ -315,6 +316,19 @@ if contem gh; then
       && pede "Merge no branch principal: so com a aprovacao do Ricardo (ADR 0012 da estacao). Confira CI verde e /code-review."
   fi
 fi
+
+# Pasta de dado real fora de repositorio (C:\Claude\institucional\dados_mvp):
+# qualquer comando de terminal que a cite fica bloqueado, em qualquer arvore e
+# com qualquer dado: ler, escrever, copiar e listar (ls, dir, Get-ChildItem).
+# Par do deny Read/Edit da secao `raiz` do kit/settings.json. Falha fechada: um
+# grep que so procura o nome tambem para.
+FORA='dados_mvp'
+for e in $FORA; do
+  case $linhas in *"$e"*)
+    tem "(^|[^a-z0-9_-])$e([^a-z0-9_-]|\$)" \
+      && bloquear "pasta $e: dado real fora de repositorio. O Claude nao le, nao escreve nem lista essa pasta (ADR 0003 da estacao)." ;;
+  esac
+done
 
 # Com dado sensivel (qualquer arvore, ADR 0017): comando de terminal que le,
 # copia ou envia arquivo de dado (ou de log de acesso, logs/, ou o que o projeto
